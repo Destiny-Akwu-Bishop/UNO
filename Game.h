@@ -11,7 +11,7 @@
 #include <string>
 #include <stdexcept>
 #include "unoCard.hpp"
-#include "UnoDeck.h"
+#include "unoDeck.hpp"
 #include "Exceptions.hpp"
 
 class Game {
@@ -19,15 +19,15 @@ private:
     int currentPlayer; // current player
     std::vector<std::string> playerIds; // array of player names
 
-    unoDeck deck; // deck of cards
+    UnoDeck deck; // deck of cards
 
-    std::vector<std::vector<unoCard>> playerHands; // array of player hands, has to be like this since every particular 
+    std::vector<std::vector<UnoCard>> playerHands; // array of player hands, has to be like this since every particular 
     // player hand is its own array and we are keeping track of that 
     
-    std::vector<unoCard> stockpile; // array of cards in the stockpile, happens when you place down a card
+    std::vector<UnoCard> stockpile; // array of cards in the stockpile, happens when you place down a card
 
-    unoCard::colourVal validColor;
-    unoCard::value validValue;
+    int validColor;
+    int validValue;
 
 public:
     // Precondition: none
@@ -46,11 +46,7 @@ public:
 
     // Precondition: validColor and validValue must be initialized and valid
     // Postcondition: Returns a new UnoCard using these values; object state is unchanged
-    unoCard getTopCard() const;
-
-    // Precondition: validColor and validValue must be initialized and valid
-    // Postcondition: Returns a new ImageIcon corresponding to the top card; object state is unchanged
-    ImageIcon getTopCardImage() const;
+    UnoCard getTopCard() const;
 
     // Precondition: none
     // Postcondition: Returns true if the game is over (i.e., if any player has no cards left)
@@ -70,7 +66,7 @@ public:
 
     // Precondition: playerIndex must be a valid index in the playerHands vector
     // Postcondition: Returns a vector of UnoCards representing the hand of the player at the specified index
-    std::vector<unoCard> getPlayerHand(int playerIndex) const;
+    std::vector<UnoCard> getPlayerHand(int playerIndex) const;
 
     // Precondition: pid must be a valid player ID
     // Postcondition: Returns the number of cards in the hand of the player with the specified ID; object state is unchanged
@@ -78,7 +74,7 @@ public:
 
     // Precondition: pid must be a valid player ID, and cardIndex must be a valid index in the player's hand
     // Postcondition: Returns the UnoCard at the specified index in the hand of the player
-    unoCard getPlayerCard(std::string pid, int cardIndex) const;
+    UnoCard getPlayerCard(std::string pid, int cardIndex) const;
 
     // Precondition: pid must be a valid player ID
     // Postcondition: Returns true if the player with the specified ID has no cards left
@@ -86,7 +82,7 @@ public:
 
     // Precondition: card must be a valid UnoCard
     // Postcondition: Returns true if the specified card can be played on the current top card, based on color or value; object state is unchanged
-    bool validCardPlay(unoCard card) const;
+    bool validCardPlay(UnoCard card) const;
 
     // Precondition: pid must be a valid player ID
     // Postcondition: Checks if it's the turn of the player with the specified ID; throws an exception if invalid
@@ -98,11 +94,11 @@ public:
 
     // Precondition: color must be a valid UnoCard::Color
     // Postcondition: Sets the validColor to the specified color; object state is updated
-    void setCardColor(unoCard::colourVal color);
+    void setCardColor(int color);
 
     // Precondition: pid must be a valid player ID, card must be a valid UnoCard, and declaredColor must be a valid UnoCard::Color
     // Postcondition: Submits the specified card for the player with the specified ID, checks for validity, and updates the game state accordingly; throws exceptions if the submission is invalid
-    void submitPlayerCard(const std::string& pid, const unoCard& card, unoCard::colourVal declaredColor);
+    void submitPlayerCard(const std::string& pid, const UnoCard& card, int declaredColor);
 };
 
 #endif // GAME_H

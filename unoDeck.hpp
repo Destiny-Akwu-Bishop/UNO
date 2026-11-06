@@ -5,8 +5,8 @@
 // drawing removes from the back (same idea as cards[--cardsInDeck] in the
 // Java version).
 
-#ifndef DECK_HPP
-#define DECK_HPP
+#ifndef unoDECK_HPP
+#define unoDECK_HPP
 
 #include <vector>
 #include "unoCard.hpp"
@@ -55,4 +55,4 @@ public:
     std::vector<UnoCard> drawCard(int n);
 };
 
-#endif // DECK_HPP
+#endif // UnoDECK_HPP
