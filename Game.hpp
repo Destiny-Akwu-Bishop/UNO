@@ -3,8 +3,8 @@
 //
 // This Class is responsible for the gameplay of uno. In charge of the rules, regulation, and flow of the game.
 
-#ifndef GAME_H
-#define GAME_H
+#ifndef GAME_HPP
+#define GAME_HPP
 
 #include <iostream>
 #include <vector>
@@ -28,6 +28,7 @@ private:
 
     int validColor;
     int validValue;
+    bool direction; // true = clockwise, false = counter-clockwise
 
 public:
     // Precondition: none
@@ -101,4 +102,4 @@ public:
     void submitPlayerCard(const std::string& pid, const UnoCard& card, int declaredColor);
 };
 
-#endif // GAME_H
+#endif // GAME_HPP
