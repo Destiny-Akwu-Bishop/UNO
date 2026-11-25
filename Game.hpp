@@ -21,29 +21,28 @@ private:
 
     UnoDeck deck; // deck of cards
 
-    std::vector<std::vector<UnoCard>> playerHands; // array of player hands, has to be like this since every particular 
-    // player hand is its own array and we are keeping track of that 
-    
-    std::vector<UnoCard> stockpile; // array of cards in the stockpile, happens when you place down a card
+    std::vector<std::vector<UnoCard>> playerHands; // array of player hands
+    std::vector<UnoCard> stockpile; // array of cards in the stockpile
 
     int validColor;
     int validValue;
-    bool direction; // true = clockwise, false = counter-clockwise
+    bool direction; // true = reverse/counter-clockwise, false = standard/clockwise
+
+    // Helper: Reshuffles the stockpile back into the deck if the draw pile runs out
+    void reshuffleStockpile();
 
 public:
     // Precondition: none
-    // Postcondition: Allows you to know the direction of gameplay, counter-clockwise or clockwise
-    bool gameDirection();
+    // Postcondition: Allows you to know the direction of gameplay
+    bool gameDirection() const;
 
     // Precondition: has to be a valid string vector of player IDs
-    // Postcondition: Puts whatever is in pids into playerIds and draws 7 cards from the deck that is added to the playerHand variable, 
-    // done via for loop so as to take every hand
+    // Postcondition: Puts whatever is in pids into playerIds, resets/shuffles deck, and deals 7 cards per player
     Game(std::vector<std::string> pids);
 
     // Precondition: game must be a valid initialized Game object
-    // Postcondition: Starts the game, looks for validity in each card taken from the deck
-    // and looks at special cards as well
-    void start(Game game);
+    // Postcondition: Starts the game, draws initial top card, and handles special starting cards
+    void start(Game& game);
 
     // Precondition: validColor and validValue must be initialized and valid
     // Postcondition: Returns a new UnoCard using these values; object state is unchanged
@@ -70,7 +69,7 @@ public:
     std::vector<UnoCard> getPlayerHand(int playerIndex) const;
 
     // Precondition: pid must be a valid player ID
-    // Postcondition: Returns the number of cards in the hand of the player with the specified ID; object state is unchanged
+    // Postcondition: Returns the number of cards in the hand of the player with the specified ID
     int getPlayerHandSize(std::string pid) const;
 
     // Precondition: pid must be a valid player ID, and cardIndex must be a valid index in the player's hand
@@ -82,23 +81,23 @@ public:
     bool hasEmptyHand(std::string pid) const;
 
     // Precondition: card must be a valid UnoCard
-    // Postcondition: Returns true if the specified card can be played on the current top card, based on color or value; object state is unchanged
+    // Postcondition: Returns true if the specified card can be played on the current top card
     bool validCardPlay(UnoCard card) const;
 
     // Precondition: pid must be a valid player ID
-    // Postcondition: Checks if it's the turn of the player with the specified ID; throws an exception if invalid
+    // Postcondition: Checks if it's the turn of the player with the specified ID; throws InvalidPlayerTurnException if invalid
     void checkPlayerTurn(std::string pid);
 
     // Precondition: pid must be a valid player ID
-    // Postcondition: Draws a card from the deck and adds it to the hand of the player with the specified ID; updates the game state accordingly
+    // Postcondition: Draws a card from the deck and adds it to the hand of the player; updates turn
     void submitDraws(std::string pid);
 
-    // Precondition: color must be a valid UnoCard::Color
-    // Postcondition: Sets the validColor to the specified color; object state is updated
+    // Precondition: color must be a valid colour integer (0-3)
+    // Postcondition: Sets the validColor to the specified color
     void setCardColor(int color);
 
-    // Precondition: pid must be a valid player ID, card must be a valid UnoCard, and declaredColor must be a valid UnoCard::Color
-    // Postcondition: Submits the specified card for the player with the specified ID, checks for validity, and updates the game state accordingly; throws exceptions if the submission is invalid
+    // Precondition: pid must be a valid player ID, card must be a valid UnoCard, and declaredColor must be valid (0-3)
+    // Postcondition: Submits the specified card for the player, validates rules, and updates game state
     void submitPlayerCard(const std::string& pid, const UnoCard& card, int declaredColor);
 };
 

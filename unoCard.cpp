@@ -36,7 +36,7 @@ bool UnoCard::isValid() const{
     if (colourVal >= 0 && colourVal <= 4){
         if (value >= 0 && value <= 14 ){
             if (colourVal <= 3 && value <= 12){
-                    return true;
+                return true;
             } else if (colourVal == 4 && value >= 13){
                 return true;
             } else{
@@ -53,7 +53,7 @@ bool UnoCard::isValid() const{
 //checks if the current card can be placed on top of the top card of the pile
 bool UnoCard::canPlayOn(const UnoCard& ctop, int activeColour) const{
 //Precondition: Card Value and Colour are valid.
-//Postcondition: returns true if a either the value or the colour of a card matches or is a wild card.
+//Postcondition: returns true if either the value or the colour of a card matches or is a wild card.
 //               returns false if neither the value or the colour matches or if the card is not a wild card.
 
     if (isValid() && ctop.isValid()){
@@ -63,7 +63,7 @@ bool UnoCard::canPlayOn(const UnoCard& ctop, int activeColour) const{
         if (getColour() == 4){
             return true;
         } 
-        else if (getValue() == activeColour)
+        else if (getColour() == activeColour)
             return true;
         else if (getValue() == ctop.getValue())
             return true;
@@ -76,7 +76,7 @@ bool UnoCard::canPlayOn(const UnoCard& ctop, int activeColour) const{
 //checks if your current card is a wild card
 bool UnoCard::isWild() const{
 //Precondition: Card Value and Colour are valid.
-//Postcondition: returns true if card is a while card, returns false if it is not.
+//Postcondition: returns true if card is a wild card, returns false if it is not.
 
     if (isValid()){
         if (colourVal == 4)
